@@ -1,0 +1,25 @@
+services:
+  # one-shot CLI usage: docker compose run --rm otava analyze <test>
+  otava:
+    image: apache/otava:latest
+    container_name: otava
+    environment:
+      OTAVA_CONFIG: /config/otava.yaml
+    volumes:
+      - ./data:/data
+      - ./config:/config
+
+  # web dashboard: http://localhost:8866
+  dashboard:
+    image: apache/otava:latest
+    container_name: otava-dashboard
+    entrypoint: ["python3", "/app/server.py"]
+    environment:
+      OTAVA_CONFIG: /config/otava.yaml
+    ports:
+      - "8866:8080"
+    volumes:
+      - ./data:/data
+      - ./config:/config
+      - ./ui:/app
+    restart: unless-stopped

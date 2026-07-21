@@ -1,0 +1,80 @@
+# direction: 1 = higher is better (throughput), -1 = lower is better (latency)
+# Metric names are globally unique (otava validate requires it); `column`
+# maps each metric back to its CSV column. The UI displays the last segment.
+tests:
+  writes.insert_batch_10:
+    type: csv
+    file: /data/insert_batch_10.csv
+    time_column: time
+    attributes: [commit]
+    metrics:
+      insert_batch_10.time_ms:
+        column: time_ms
+        direction: -1
+      insert_batch_10.throughput:
+        column: throughput
+        direction: 1
+    csv_options:
+      delimiter: ","
+      quotechar: "'"
+
+  writes.insert_batch_100:
+    type: csv
+    file: /data/insert_batch_100.csv
+    time_column: time
+    attributes: [commit]
+    metrics:
+      insert_batch_100.time_ms:
+        column: time_ms
+        direction: -1
+      insert_batch_100.throughput:
+        column: throughput
+        direction: 1
+    csv_options:
+      delimiter: ","
+      quotechar: "'"
+
+  reads.point_lookup:
+    type: csv
+    file: /data/point_lookup.csv
+    time_column: time
+    attributes: [commit]
+    metrics:
+      point_lookup.p50_us:
+        column: p50_us
+        direction: -1
+      point_lookup.p99_us:
+        column: p99_us
+        direction: -1
+    csv_options:
+      delimiter: ","
+      quotechar: "'"
+
+  reads.range_scan:
+    type: csv
+    file: /data/range_scan.csv
+    time_column: time
+    attributes: [commit]
+    metrics:
+      range_scan.time_ms:
+        column: time_ms
+        direction: -1
+      range_scan.rows_per_sec:
+        column: rows_per_sec
+        direction: 1
+    csv_options:
+      delimiter: ","
+      quotechar: "'"
+
+  runtime.startup:
+    type: csv
+    file: /data/startup.csv
+    time_column: time
+    attributes: [commit]
+    metrics:
+      startup.cold_start_ms:
+        column: cold_start_ms
+        direction: -1
+    csv_options:
+      delimiter: ","
+      quotechar: "'"
